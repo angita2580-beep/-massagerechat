@@ -1,0 +1,8 @@
+{
+  "name": "SereneSpace International Directory",
+  "description": "Global verified directory for luxury wellness, therapeutic bodywork, and consenting adult VIP companionship across premier destinations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

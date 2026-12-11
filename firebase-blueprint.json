@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Publicly non-sensitive member metadata without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "accountType": { "type": "string", "enum": ["visitor", "individual", "agency"] },
+        "ageConfirmed18Plus": { "type": "boolean" },
+        "consentConfirmed": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "accountType", "ageConfirmed18Plus", "consentConfirmed", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated private PII for a member account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "legalName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Directory country entry manageable by admins.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "heroSummary": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "listingCount": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "region", "code", "heroSummary", "active", "listingCount", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "City": {
+      "title": "City",
+      "description": "Directory city entry linked to a country.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "countrySlug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "countryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "listingCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "countrySlug", "countryName", "summary", "active", "popular", "listingCount", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Service and hospitality discipline category.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "description", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Agency": {
+      "title": "Agency",
+      "description": "Authorized agency profile managing member rosters.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "countrySlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "citySlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 1500 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "languages": { "type": "array" },
+        "contactChannel": { "type": "string", "maxLength": 160 },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "active", "suspended"] },
+        "rosterCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "slug", "countrySlug", "citySlug", "description", "coverImage", "languages", "contactChannel", "verified", "status", "rosterCount", "createdAt", "updatedAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Consenting adult individual or agency-managed directory listing.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 128 },
+        "accountType": { "type": "string", "enum": ["individual", "agency"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "headline": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 2000 },
+        "countrySlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "countryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "citySlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "cityName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "categories": { "type": "array" },
+        "languages": { "type": "array" },
+        "availability": { "type": "string", "enum": ["available_now", "by_appointment", "traveling", "offline"] },
+        "hourlyRateLabel": { "type": "string", "maxLength": 40 },
+        "contactPreference": { "type": "string", "maxLength": 160 },
+        "photos": { "type": "array" },
+        "ageConfirmed18Plus": { "type": "boolean" },
+        "consentConfirmed": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending_review", "published", "paused", "suspended"] },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "viewCount": { "type": "number" },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Transgender"] },
+        "primaryDivision": { "type": "string", "enum": ["Escort", "Dance", "Wellness"] },
+        "incallsAvailable": { "type": "boolean" },
+        "outcallsAvailable": { "type": "boolean" },
+        "incallRate": { "type": "string", "maxLength": 24 },
+        "outcallRate": { "type": "string", "maxLength": 24 },
+        "incallCurrency": { "type": "string", "maxLength": 8 },
+        "outcallCurrency": { "type": "string", "maxLength": 8 },
+        "hasVerifiedPhone": { "type": "boolean" },
+        "showContactForm": { "type": "boolean" },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "creatorUrl": { "type": "string", "maxLength": 240 },
+        "xHandle": { "type": "string", "maxLength": 60 },
+        "hiddenCountries": { "type": "array" },
+        "videoUrls": { "type": "array" },
+        "languageLevels": { "type": "array" },
+        "details": { "type": "object" },
+        "planTier": { "type": "string", "enum": ["free", "basic", "featured", "vip"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "agencyId", "accountType", "displayName", "slug", "headline", "description", "countrySlug", "countryName", "citySlug", "cityName", "categories", "languages", "availability", "hourlyRateLabel", "contactPreference", "photos", "ageConfirmed18Plus", "consentConfirmed", "verified", "featured", "status", "ratingAvg", "reviewCount", "viewCount", "createdAt", "updatedAt"]
+    },
+    "UpgradeRequest": {
+      "title": "UpgradeRequest",
+      "description": "Advertiser-submitted request to upgrade a listing plan tier (Basic, Featured, or VIP).",
+      "type": "object",
+      "properties": {
+        "requesterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "profileName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "cityName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tier": { "type": "string", "enum": ["basic", "featured", "vip"] },
+        "durationDays": { "type": "number" },
+        "priceEur": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "paymentDetail": { "type": "string", "maxLength": 160 },
+        "note": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUid", "profileId", "profileName", "cityName", "tier", "durationDays", "priceEur", "note", "status", "createdAt", "updatedAt"]
+    },
+    "CityRequest": {
+      "title": "CityRequest",
+      "description": "Member-submitted request to add an unlisted city to the directory.",
+      "type": "object",
+      "properties": {
+        "requesterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "cityName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "countryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["open", "added", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUid", "requesterName", "cityName", "countryName", "note", "status", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Direct private booking inquiry sent via a profile contact form.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "profileName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "recipientUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "senderContact": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "preferredTime": { "type": "string", "maxLength": 100 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["unread", "read", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["profileId", "profileName", "recipientUid", "senderUid", "senderName", "senderContact", "preferredTime", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Moderated member review and star rating for a profile.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "profileName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "authorVerified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "comment": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["profileId", "profileName", "authorUid", "authorName", "authorVerified", "rating", "title", "comment", "status", "createdAt", "updatedAt"]
+    },
+    "Verification": {
+      "title": "Verification",
+      "description": "Age (18+) and identity verification submission record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "profileId": { "type": "string", "maxLength": 128 },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "accountType": { "type": "string", "enum": ["individual", "agency"] },
+        "documentType": { "type": "string", "enum": ["passport", "national_id", "agency_license"] },
+        "ageConfirmed18Plus": { "type": "boolean" },
+        "consentStatement": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewerNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "profileId", "applicantName", "accountType", "documentType", "ageConfirmed18Plus", "consentStatement", "status", "reviewerNote", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted safety, policy, or content takedown report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["profile", "review"] },
+        "targetId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "targetLabel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "reason": { "type": "string", "enum": ["non_consensual", "underage_concern", "impersonation", "spam", "policy_violation", "other"] },
+        "details": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetType", "targetId", "targetLabel", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Platform-wide configuration, SEO metadata, and homepage copy.",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "minLength": 10, "maxLength": 360 },
+        "seoTitle": { "type": "string", "minLength": 5, "maxLength": 100 },
+        "seoDescription": { "type": "string", "minLength": 10, "maxLength": 220 },
+        "safetyNotice": { "type": "string", "maxLength": 400 },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroTitle", "heroSubtitle", "seoTitle", "seoDescription", "safetyNotice", "seeded", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative and compliance audit trail entry.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public account metadata per user."
+    },
+    "/users/{uid}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only and admin-only PII record."
+    },
+    "/countries/{countryId}": {
+      "schema": { "$ref": "#/entities/Country" },
+      "description": "Supported directory countries."
+    },
+    "/cities/{cityId}": {
+      "schema": { "$ref": "#/entities/City" },
+      "description": "Supported directory cities."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Directory categories."
+    },
+    "/agencies/{agencyId}": {
+      "schema": { "$ref": "#/entities/Agency" },
+      "description": "Registered agencies."
+    },
+    "/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Individual and agency-managed directory listings."
+    },
+    "/cityRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/CityRequest" },
+      "description": "Member-requested new directory cities."
+    },
+    "/upgradeRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/UpgradeRequest" },
+      "description": "Advertiser-requested listing plan upgrades."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private inquiries sent to profile owners."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Moderated reviews and ratings."
+    },
+    "/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/Verification" },
+      "description": "Age and identity verification requests."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation and safety takedown reports."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Admin-managed site and SEO configuration."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin security and moderation logs."
+    }
+  }
+}
