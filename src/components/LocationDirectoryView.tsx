@@ -514,7 +514,7 @@ export function LocationDirectoryView({ countrySlug, citySlug = '' }: LocationDi
   };
 
   return (
-    <div className="bg-[#141414] text-[#F5F5F4] pb-16">
+    <div className="text-[#F5F5F4] pb-16">
       {/* Unified Top Directory Filter Bar: Escort ▾ | Dancer ▾ | Country ▾ | Area ▾ | All Services ▾ | + | Search > */}
       <TopDirectoryBar
         division={divisionFilter}

@@ -8,6 +8,7 @@ import {
   Megaphone,
   Menu,
   Music,
+  Palette,
   ShieldCheck,
   Sparkles,
   Transgender,
@@ -16,6 +17,12 @@ import {
   X,
 } from 'lucide-react';
 import { type DirectoryDivision, useApp } from '../context/AppContext';
+import { BrandLogo } from './BrandLogo';
+import {
+  applyGreyTheme,
+  getSavedGreyThemeId,
+  GREY_TEXTURE_THEMES,
+} from '../lib/backgroundThemes';
 
 export function Header() {
   const {
@@ -30,9 +37,17 @@ export function Header() {
     notify,
   } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [texturesOpen, setTexturesOpen] = useState(false);
+  const [activeBgTheme, setActiveBgTheme] = useState(() => getSavedGreyThemeId());
   const menuContainerRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const syncTheme = () => setActiveBgTheme(getSavedGreyThemeId());
+    window.addEventListener('serenespace-bg-theme', syncTheme);
+    return () => window.removeEventListener('serenespace-bg-theme', syncTheme);
+  }, []);
 
   const isEs = uiLanguage === 'es';
 
@@ -58,7 +73,9 @@ export function Header() {
       }
     };
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleEsc);
@@ -89,46 +106,28 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-black border-b border-[#222222]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-        {/* Left: Compact Brand Emblem + Wordmark */}
+    <header className="sticky top-0 z-40 bg-site-textured border-b border-[#3A3C42]">
+      <div className="w-full pl-1 pr-2 sm:pl-3 sm:pr-4 py-1.5 min-h-[74px] sm:min-h-[88px] lg:min-h-[98px] flex items-center justify-between gap-4">
+        {/* Left: Wide horizontal Massage ReChat logo */}
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex items-center gap-2.5 shrink-0 group"
+          className="inline-flex items-center shrink-0 py-0.5"
         >
-          <span
-            aria-hidden="true"
-            className="w-8 h-8 rounded bg-[#141414] border border-[#3B2E08] inline-flex items-center justify-center shrink-0"
-          >
-            <svg viewBox="0 0 36 36" className="w-6 h-6" fill="none">
-              <path
-                d="M19 6c2.2 0 4 1.8 4 4 0 1.4-.7 2.6-1.8 3.3 1.9 1.6 3.5 4.3 3.9 7.5.2 1.6 1.2 3.2 2.9 4.5.7.5.4 1.7-.5 1.7h-4.7c-.8 0-1.5-.5-1.8-1.2l-1.3-3.2-2.2 3.5c-.4.6-1 .9-1.7.9H8.8c-.9 0-1.3-1-.7-1.7 1.8-2 3.4-4.7 4-7.9.5-2.7 1.8-5.1 3.7-6.6-.4-.6-.7-1.4-.7-2.2 0-1.9 1.7-3.6 3.9-3.6Z"
-                fill="#F2B705"
-              />
-            </svg>
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white">
-              Serene<span className="text-[#F2B705]">Space</span>
-            </span>
-            <span className="text-[9px] tracking-[0.28em] uppercase text-[#F2B705] font-medium mt-0.5">
-              DIRECTORY
-            </span>
-          </span>
+          <BrandLogo className="h-[64px] sm:h-[78px] lg:h-[88px] w-auto" />
         </Link>
 
         {/* Right: Clean Minimal Top-Right Menu Trigger */}
-        <div ref={menuContainerRef} className="relative flex items-center shrink-0">
+        <div ref={menuContainerRef} className="flex items-center self-stretch shrink-0">
           <button
             type="button"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className={`inline-flex items-center justify-center w-11 h-14 transition-colors cursor-pointer ${
+            className={`inline-flex items-center justify-center w-11 h-12 sm:h-14 rounded transition-colors cursor-pointer ${
               menuOpen
                 ? 'bg-[#232323] text-[#F2B705]'
-                : 'text-[#F2B705] hover:bg-[#161616]'
+                : 'text-[#F2B705] hover:bg-[#35373D]'
             }`}
           >
             {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -140,12 +139,12 @@ export function Header() {
               <div
                 aria-hidden="true"
                 onClick={() => setMenuOpen(false)}
-                className="fixed inset-0 top-14 bg-black/55 z-40"
+                className="fixed inset-0 top-[74px] sm:top-[88px] lg:top-[98px] bg-black/55 z-40"
               />
               <div
                 role="menu"
                 aria-label="Quick directory menu"
-                className="fixed right-0 top-14 z-50 w-72 sm:w-80 bg-[#232323] border-l border-b border-[#343434] shadow-2xl divide-y divide-[#333333] max-h-[calc(100vh-3.5rem)] overflow-y-auto"
+                className="absolute right-0 top-full z-50 w-72 sm:w-80 bg-[#232323] border-l border-b border-[#343434] shadow-2xl divide-y divide-[#333333] max-h-[calc(100vh-6rem)] overflow-y-auto"
               >
                 {/* 1. Sign In / Account */}
                 {!firebaseUser ? (
@@ -316,6 +315,59 @@ export function Header() {
                       <span className="w-2.5 h-2.5 rounded-full bg-[#F2B705] inline-block" />
                     )}
                   </button>
+                </div>
+
+                {/* 5. 10 Grey Textured Background Presets */}
+                <div className="divide-y divide-[#333333]">
+                  <button
+                    type="button"
+                    onClick={() => setTexturesOpen((v) => !v)}
+                    className="w-full flex items-center justify-between px-6 py-3.5 text-sm font-medium tracking-wide text-[#E5E5E5] hover:bg-[#2C2C2C] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-3.5">
+                      <Palette className="w-4 h-4 shrink-0 text-[#F2B705]" />
+                      <span>GREY TEXTURES (10)</span>
+                    </span>
+                    <span className="text-xs text-[#F2B705]">{texturesOpen ? '−' : '+'}</span>
+                  </button>
+
+                  {texturesOpen && (
+                    <div className="p-3 bg-[#1D1E22] space-y-1.5">
+                      {GREY_TEXTURE_THEMES.map((theme) => {
+                        const selected = activeBgTheme === theme.id;
+                        return (
+                          <button
+                            key={theme.id}
+                            type="button"
+                            onClick={() => {
+                              const applied = applyGreyTheme(theme.id);
+                              setActiveBgTheme(applied);
+                              window.dispatchEvent(new Event('serenespace-bg-theme'));
+                              notify(`Background set: ${theme.name}`, 'info');
+                            }}
+                            className={`w-full flex items-center gap-3 px-2.5 py-2 rounded text-left text-xs border transition-colors cursor-pointer ${
+                              selected
+                                ? 'border-[#F2B705] bg-[#2B2718] text-white'
+                                : 'border-[#333333] hover:border-[#666666] text-[#D4D4D4]'
+                            }`}
+                          >
+                            <span
+                              className={`w-7 h-7 rounded shrink-0 border border-[#525252] bg-tex-${theme.id}`}
+                            />
+                            <span className="flex-1 min-w-0">
+                              <span className="block font-medium truncate">{theme.name}</span>
+                              <span className="block text-[10px] text-[#9E9E9E]">
+                                {theme.styleLabel} · {theme.baseHex}
+                              </span>
+                            </span>
+                            {selected && (
+                              <span className="w-2 h-2 rounded-full bg-[#F2B705] shrink-0" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
             </>

@@ -40,13 +40,17 @@ export function HomePage() {
     agencies,
     selectedLocation,
     setSelectedLocation,
+    preferredDivision,
     setPreferredDivision,
     uiLanguage,
   } = useApp();
   const isEs = uiLanguage === 'es';
   const navigate = useNavigate();
 
-  const [homeDivision, setHomeDivision] = useState<DirectoryDivision>('escort:female');
+  const [homeDivision, setHomeDivision] = useState<DirectoryDivision>(preferredDivision || 'escort:female');
+  useEffect(() => {
+    setHomeDivision(preferredDivision);
+  }, [preferredDivision]);
   const [quickFilter, setQuickFilter] = useState<
     'all' | 'verified' | 'available' | 'individual' | 'agency'
   >('all');
@@ -300,7 +304,7 @@ export function HomePage() {
   };
 
   return (
-    <div className="bg-[#141414] text-[#F5F5F4]">
+    <div className="text-[#F5F5F4]">
       {/* Unified Top Directory Bar: Escort ▾ | Dancer ▾ | Country ▾ | Area ▾ | All Services ▾ | + | Search > */}
       <TopDirectoryBar
         division={homeDivision}

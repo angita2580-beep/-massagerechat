@@ -8,7 +8,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#111111] text-[#D4D4D4] border-t border-[#2A2A2A]">
+    <footer className="bg-[#222327] text-[#D4D4D4] border-t border-[#3A3C42]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Top Horizontal Gold Navigation Links + Anti-Trafficking Callout */}
         <div className="pb-6 border-b border-[#262626] space-y-4">

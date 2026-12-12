@@ -5,6 +5,7 @@
 
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { applyGreyTheme, getSavedGreyThemeId } from './lib/backgroundThemes';
 import { AgeGateModal } from './components/AgeGateModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
@@ -26,6 +27,9 @@ import { UpgradePage } from './pages/UpgradePage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  useEffect(() => {
+    applyGreyTheme(getSavedGreyThemeId());
+  }, []);
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1);
@@ -53,9 +57,24 @@ export default function App() {
     <ErrorBoundary>
       <AppProvider>
         <BrowserRouter>
+          <svg
+            width="0"
+            height="0"
+            aria-hidden="true"
+            className="w-0 h-0 absolute overflow-hidden pointer-events-none"
+          >
+            <defs>
+              <filter id="massage-rechat-logo-matte" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="1.24 0 0 0 0.03  0 1.16 0 0 0.015  0 0 1.05 0 0.005  7.8 2.2 -7.4 0 -0.86"
+                />
+              </filter>
+            </defs>
+          </svg>
           <ScrollToTop />
           <AgeGateModal />
-          <div className="min-h-screen flex flex-col bg-[#141414] text-[#F5F5F4]">
+          <div className="min-h-screen flex flex-col bg-site-textured text-[#F5F5F4]">
             <Header />
             <main className="flex-1">
               <Routes>

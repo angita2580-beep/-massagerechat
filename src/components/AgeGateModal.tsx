@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 const STORAGE_KEY = 'serenespace_age_confirmed_v1';
 
@@ -43,12 +43,9 @@ export function AgeGateModal() {
       aria-labelledby="age-gate-title"
       className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div className="max-w-lg w-full bg-[#242424] border border-[#3A3A3A] p-7 sm:p-9 text-center shadow-2xl">
-        <div className="inline-flex items-center gap-2 text-[#F2B705] mb-4">
-          <ShieldCheck className="w-7 h-7" strokeWidth={1.6} />
-          <span className="font-display text-3xl font-semibold tracking-tight text-white">
-            Serene<span className="text-[#F2B705]">Space</span>
-          </span>
+      <div className="max-w-lg w-full bg-site-textured border border-[#3E4047] p-7 sm:p-9 text-center shadow-2xl">
+        <div className="mb-4 flex justify-center">
+          <BrandLogo className="h-24 sm:h-28 w-auto" />
         </div>
 
         <h2 id="age-gate-title" className="text-base font-bold text-white tracking-wide">

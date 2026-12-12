@@ -15,6 +15,7 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Palette,
   RefreshCw,
   Search,
   Settings,
@@ -28,6 +29,11 @@ import {
 import { AiAutopilotPanel } from '../components/admin/AiAutopilotPanel';
 import { AiCopilotDrawer } from '../components/admin/AiCopilotDrawer';
 import { useApp } from '../context/AppContext';
+import {
+  applyGreyTheme,
+  getSavedGreyThemeId,
+  GREY_TEXTURE_THEMES,
+} from '../lib/backgroundThemes';
 import {
   applyAiDecisionToDirectory,
   DEFAULT_AI_TASKS,
@@ -236,9 +242,13 @@ export function AdminDashboardPage() {
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotMessages, setCopilotMessages] = useState<AiChatMessage[]>([]);
   const [copilotSending, setCopilotSending] = useState(false);
+  const [activeBgTheme, setActiveBgTheme] = useState(() => getSavedGreyThemeId());
 
   useEffect(() => {
     document.title = 'Admin Control Center — SereneSpace';
+    const syncTheme = () => setActiveBgTheme(getSavedGreyThemeId());
+    window.addEventListener('serenespace-bg-theme', syncTheme);
+    return () => window.removeEventListener('serenespace-bg-theme', syncTheme);
   }, []);
 
   // Persist AI tasks, decisions, and run history
@@ -2517,10 +2527,64 @@ export function AdminDashboardPage() {
 
           {/* SITE & SEO SETTINGS TAB */}
           {tab === 'settings' && siteSettings && (
-            <form
-              onSubmit={handleSaveSettings}
-              className="bg-[#1A1A1A] border border-[#2E2E2E] rounded-lg p-6 max-w-3xl space-y-5"
-            >
+            <div className="space-y-6">
+              {/* 10 Textured Grey Background Presets */}
+              <div className="bg-[#1A1A1A] border border-[#2E2E2E] rounded-lg p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-display text-2xl font-semibold text-white flex items-center gap-2">
+                      <Palette className="w-5 h-5 text-[#F2B705]" /> Website Grey Texture Options (10 Presets)
+                    </h2>
+                    <p className="text-xs text-[#A3A3A3] mt-0.5">
+                      Click any textured grey swatch below to switch the live website background immediately.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  {GREY_TEXTURE_THEMES.map((theme) => {
+                    const selected = activeBgTheme === theme.id;
+                    return (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        onClick={() => {
+                          const applied = applyGreyTheme(theme.id);
+                          setActiveBgTheme(applied);
+                          window.dispatchEvent(new Event('serenespace-bg-theme'));
+                          notify(`Applied background texture: ${theme.name}`, 'success');
+                        }}
+                        className={`text-left rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                          selected
+                            ? 'border-[#F2B705] ring-1 ring-[#F2B705]'
+                            : 'border-[#333333] hover:border-[#666666]'
+                        }`}
+                      >
+                        <div className={`h-20 w-full bg-tex-${theme.id} flex items-end justify-between p-2.5`}>
+                          <span className="px-1.5 py-0.5 rounded bg-black/55 text-[10px] font-mono-tabular text-[#E5E5E5]">
+                            {theme.baseHex}
+                          </span>
+                          {selected && (
+                            <span className="px-2 py-0.5 rounded bg-[#F2B705] text-[#141414] text-[10px] font-bold">
+                              Active
+                            </span>
+                          )}
+                        </div>
+                        <div className="p-3 bg-[#222222] space-y-1">
+                          <p className="text-xs font-semibold text-white">{theme.name}</p>
+                          <p className="text-[11px] text-[#F2B705]">{theme.styleLabel}</p>
+                          <p className="text-[10px] text-[#9E9E9E] leading-snug">{theme.description}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <form
+                onSubmit={handleSaveSettings}
+                className="bg-[#1A1A1A] border border-[#2E2E2E] rounded-lg p-6 max-w-3xl space-y-5"
+              >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-display text-2xl font-semibold text-white">
                   Homepage Copy &amp; SEO Configuration
@@ -2602,7 +2666,8 @@ export function AdminDashboardPage() {
               >
                 Save Site &amp; SEO Settings
               </button>
-            </form>
+              </form>
+            </div>
           )}
         </section>
       </div>
